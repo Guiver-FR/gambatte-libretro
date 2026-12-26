@@ -1,3 +1,25 @@
+# Gambatte — Netpacket Link Cable
+
+I started this project to make multiplayer easier for my children, especially for Pokémon trades and battles, using RetroArch's built-in Netplay system.
+
+While looking for a solution, I discovered [Squirbie's Handheld Link Cores](https://github.com/Squirbie/handheld-link-cores), which already provided an implementation of the Game Boy Link Cable over Libretro Netpacket. I integrated and adapted this work to a recent version of Gambatte (upstream commit `c0d68b5`).
+
+During testing, we noticed that Pokémon trades were significantly slower on Windows than on Android. This led to the investigation and implementation of configurable timing optimizations for Windows, Linux and Android.
+
+The resulting core has been successfully tested across Windows, Android and Linux-based Anbernic and Miyoo handhelds.
+
+## Important: SRAM autosaving
+
+A separate RetroArch issue affecting SRAM persistence during Netpacket sessions was discovered during development. A corresponding fix is available in the companion RetroArch fork.
+
+- [Modified Gambatte source branch](https://github.com/Guiver-FR/gambatte-libretro/tree/feature/netpacket-link)
+- [Downloads](https://github.com/Guiver-FR/gambatte-libretro/releases)
+- [RetroArch — Netpacket SRAM Fix](https://github.com/Guiver-FR/RetroArch)
+
+Many thanks to the original developers and contributors of Gambatte, Libretro and Handheld Link Cores, and to my children for their extensive multiplayer testing.
+
+-----------------------------------------------------------------------------
+
 [![Build Status](https://travis-ci.org/libretro/gambatte-libretro.svg?branch=master)](https://travis-ci.org/libretro/gambatte-libretro)
 [![Build status](https://ci.appveyor.com/api/projects/status/tejf7jniu1imotag/branch/master?svg=true)](https://ci.appveyor.com/project/bparker06/gambatte-libretro/branch/master)
 
